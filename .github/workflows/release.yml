@@ -56,7 +56,7 @@ jobs:
           fi
 
       - name: Build release zip archive
-        if: steps.meta.outputs.exists == 'false'
+        if: steps.meta.outputs.exists == 'false' || github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
         run: |
           PKG_NAME="Antigravity-Theme-Plus-${{ steps.meta.outputs.tag }}"
           mkdir -p "dist/$PKG_NAME"
@@ -64,11 +64,12 @@ jobs:
           (cd dist && zip -r "../$PKG_NAME.zip" "$PKG_NAME")
           echo "RELEASE_ZIP=$PKG_NAME.zip" >> "$GITHUB_ENV"
 
-      - name: Create GitHub Release
-        if: steps.meta.outputs.exists == 'false'
+      - name: Create or update GitHub Release
+        if: steps.meta.outputs.exists == 'false' || github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.meta.outputs.tag }}
+          EXISTS: ${{ steps.meta.outputs.exists }}
         run: |
           cat > release-notes.md <<EOF
           ### Antigravity Theme+ ${TAG}
@@ -88,7 +89,13 @@ jobs:
           2. Run \`ThemePlus-Manager.bat\` or \`install.bat\`
           EOF
           sed -i 's/^          //' release-notes.md
-          gh release create "$TAG" "$RELEASE_ZIP" \
-            --title "Antigravity Theme+ $TAG" \
-            --notes-file release-notes.md \
-            --generate-notes
+          if [ "$EXISTS" = "true" ]; then
+            gh release upload "$TAG" "$RELEASE_ZIP" --clobber
+            gh release edit "$TAG" --title "Antigravity Theme+ $TAG" --notes-file release-notes.md --latest
+          else
+            gh release create "$TAG" "$RELEASE_ZIP" \
+              --title "Antigravity Theme+ $TAG" \
+              --notes-file release-notes.md \
+              --latest \
+              --generate-notes
+          fi

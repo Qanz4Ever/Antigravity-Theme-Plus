@@ -1,6 +1,6 @@
 {
   "name": "antigravity-theme-plus",
-  "version": "1.0.1",
+  "version": "1.0.0",
   "description": "Full-window wallpaper, glassmorphism, inset panel layout, and realtime usage widget mod for Antigravity Desktop.",
   "main": "cli/manage-theme-plus.cjs",
   "bin": {
