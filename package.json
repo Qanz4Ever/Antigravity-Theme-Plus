@@ -1,0 +1,42 @@
+{
+  "name": "antigravity-theme-plus",
+  "version": "1.0.0",
+  "description": "Full-window wallpaper, glassmorphism, inset panel layout, and realtime usage widget mod for Antigravity Desktop.",
+  "main": "cli/manage-theme-plus.cjs",
+  "bin": {
+    "antigravity-theme-plus": "cli/manage-theme-plus.cjs"
+  },
+  "scripts": {
+    "install-mod": "node cli/manage-theme-plus.cjs install",
+    "restore": "node cli/manage-theme-plus.cjs restore",
+    "restore:clean": "node cli/manage-theme-plus.cjs restore --clean",
+    "status": "node cli/manage-theme-plus.cjs status",
+    "verify": "node cli/manage-theme-plus.cjs verify",
+    "doctor": "node cli/manage-theme-plus.cjs doctor",
+    "paths": "node cli/manage-theme-plus.cjs paths",
+    "reset-prefs": "node cli/manage-theme-plus.cjs reset-prefs",
+    "test": "node tests/verify.test.cjs"
+  },
+  "keywords": [
+    "antigravity",
+    "theme",
+    "wallpaper",
+    "glassmorphism",
+    "desktop-mod",
+    "electron"
+  ],
+  "author": "MFSAVANA (Qanz4Ever) & Contributors",
+  "license": "AGPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Qanz4Ever/Antigravity-Theme-Plus.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Qanz4Ever/Antigravity-Theme-Plus/issues",
+    "email": "mfsavana@gmail.com"
+  },
+  "homepage": "https://github.com/Qanz4Ever/Antigravity-Theme-Plus#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

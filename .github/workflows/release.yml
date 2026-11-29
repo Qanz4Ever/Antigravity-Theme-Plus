@@ -1,0 +1,94 @@
+name: Release Antigravity Theme+
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (leave empty to use v<package.json version>)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run syntax & script verification
+        run: node -e "const vm=require('vm'),fs=require('fs'); new vm.Script(fs.readFileSync('src/main.js','utf8')); new vm.Script(fs.readFileSync('src/renderer.js','utf8')); new vm.Script(fs.readFileSync('cli/manage-theme-plus.cjs','utf8')); console.log('Syntax OK');"
+
+      - name: Determine release version & check if tag exists
+        id: meta
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ github.event.inputs.tag }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [ -n "$INPUT_TAG" ]; then
+            TAG="$INPUT_TAG"
+          elif [ "$REF_TYPE" = "tag" ]; then
+            TAG="$REF_NAME"
+          else
+            TAG="v$VERSION"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build release zip archive
+        if: steps.meta.outputs.exists == 'false'
+        run: |
+          PKG_NAME="Antigravity-Theme-Plus-${{ steps.meta.outputs.tag }}"
+          mkdir -p "dist/$PKG_NAME"
+          cp -R cli src tests scripts README.md README.id.md LICENSE package.json install.bat restore.bat ThemePlus-Manager.bat .gitignore .gitattributes "dist/$PKG_NAME/"
+          (cd dist && zip -r "../$PKG_NAME.zip" "$PKG_NAME")
+          echo "RELEASE_ZIP=$PKG_NAME.zip" >> "$GITHUB_ENV"
+
+      - name: Create GitHub Release
+        if: steps.meta.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          cat > release-notes.md <<EOF
+          ### Antigravity Theme+ ${TAG}
+
+          #### Quick Install via URL (Windows PowerShell)
+          \`\`\`powershell
+          irm https://raw.githubusercontent.com/${{ github.repository }}/main/scripts/install.ps1 | iex
+          \`\`\`
+
+          #### Quick Install (Linux / macOS)
+          \`\`\`bash
+          curl -fsSL https://raw.githubusercontent.com/${{ github.repository }}/main/scripts/install.sh | bash
+          \`\`\`
+
+          #### Manual Archive Install (Windows)
+          1. Download and extract \`${RELEASE_ZIP}\`
+          2. Run \`ThemePlus-Manager.bat\` or \`install.bat\`
+          EOF
+          sed -i 's/^          //' release-notes.md
+          gh release create "$TAG" "$RELEASE_ZIP" \
+            --title "Antigravity Theme+ $TAG" \
+            --notes-file release-notes.md \
+            --generate-notes

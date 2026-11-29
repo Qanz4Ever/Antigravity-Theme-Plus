@@ -1,0 +1,27 @@
+# Dependencies & build caches
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local backups, receipts, and diagnostics
+*.backup
+*.backup.*
+*.asar
+*.tmp
+dom-diagnostics.json
+preferences*.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local user media / screenshots
+media/
+*.log
