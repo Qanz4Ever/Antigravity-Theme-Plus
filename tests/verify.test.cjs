@@ -29,9 +29,13 @@ assert(getUserDataDir().endsWith('theme-plus'), 'Unexpected userData dir');
 
 const { preloadScript, mainScript } = loadPatchScripts(root);
 
-// 1. Standalone JS syntax check
+// 1. Standalone JS syntax check & BOM guard on runners/installers
 new vm.Script(mainScript, { filename: 'src/main.js' });
 new vm.Script(preloadScript, { filename: 'src/renderer.js' });
+for (const rel of ['scripts/install.ps1', 'scripts/install.sh', 'install.bat', 'restore.bat', 'ThemePlus-Manager.bat']) {
+  const b = fs.readFileSync(path.join(root, rel));
+  assert(!(b[0] === 0xef && b[1] === 0xbb && b[2] === 0xbf), 'Unexpected UTF-8 BOM in ' + rel);
+}
 console.log('PASS: Theme+ standalone scripts parse cleanly.');
 
 // 2. Verify live Antigravity archive compatibility (including legacy migration support)

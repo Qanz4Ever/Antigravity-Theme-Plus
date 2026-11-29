@@ -1,4 +1,4 @@
-﻿# Antigravity Theme+ — PowerShell URL Installer / Updater / Restorer
+# Antigravity Theme+ - PowerShell URL Installer / Updater / Restorer
 # Copyright (C) 2026 MFSAVANA (Qanz4Ever) & Contributors
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
