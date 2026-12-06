@@ -194,6 +194,8 @@ Antigravity-Theme-Plus/
 ├── LICENSE                   # Teks resmi GNU Affero General Public License v3.0
 ├── CODE_OF_CONDUCT.md        # Kode Etik Komunitas (English)
 ├── CODE_OF_CONDUCT.id.md     # Kode Etik Komunitas (Bahasa Indonesia)
+├── CONTRIBUTING.md           # Panduan Kontribusi (English)
+├── CONTRIBUTING.id.md        # Panduan Kontribusi (Bahasa Indonesia)
 ├── .gitignore
 └── .gitattributes
 ```
@@ -251,14 +253,15 @@ Agar lebih mudah diproses dan dilacak, gunakan awalan **tag** pada judul Issue a
 > **Tips Laporan `[BUG]`:** Sertakan versi Antigravity (bisa dicek lewat `node cli/manage-theme-plus.cjs doctor`), sistem operasi, langkah reproduksi singkat, dan screenshot bila terkait tampilan.
 
 ### Kontribusi (Pull Request Dipersilakan)
-Kontribusi sangat terbuka dan disambut baik! Sebelum berpartisipasi, harap membaca [**Kode Etik Kontributor (Code of Conduct)**](CODE_OF_CONDUCT.id.md). Jika ingin ikut memperbaiki bug, menambah preset, atau mengembangkan fitur baru:
+Kontribusi sangat terbuka dan disambut baik! Sebelum berpartisipasi, harap membaca [**Kode Etik Kontributor (Code of Conduct)**](CODE_OF_CONDUCT.id.md) dan [**Panduan Kontribusi**](CONTRIBUTING.id.md). Jika ingin ikut memperbaiki bug, menambah preset, atau mengembangkan fitur baru:
 1. **Fork** repositori ini dan buat branch baru dari `main` (misalnya `feat/nama-fitur` atau `fix/nama-bug`).
 2. Pastikan perubahan berjalan bersih dengan menjalankan:
    ```powershell
-   node cli/manage-theme-plus.cjs verify
    node tests/verify.test.cjs
+   node tests/host-perf.test.cjs
+   node cli/manage-theme-plus.cjs verify
    ```
-3. Buka **Pull Request** dengan deskripsi jelas mengenai apa yang diubah dan hasil pengujiannya *(tetap mengikuti lisensi GNU AGPLv3)*.
+3. Buka **Pull Request** mengikuti template repositori dengan deskripsi perubahan serta hasil pengujiannya *(tetap mengikuti lisensi GNU AGPLv3)*.
 
 ---
 

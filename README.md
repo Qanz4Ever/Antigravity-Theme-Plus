@@ -194,6 +194,8 @@ Antigravity-Theme-Plus/
 ├── LICENSE                   # Official GNU Affero General Public License v3.0 text
 ├── CODE_OF_CONDUCT.md        # Community Code of Conduct (English)
 ├── CODE_OF_CONDUCT.id.md     # Community Code of Conduct (Bahasa Indonesia)
+├── CONTRIBUTING.md           # Contributing Guide (English)
+├── CONTRIBUTING.id.md        # Contributing Guide (Bahasa Indonesia)
 ├── .gitignore
 └── .gitattributes
 ```
@@ -251,14 +253,15 @@ To help triage and track requests faster, please prefix your Issue title or emai
 > **Tips for `[BUG]` reports:** Please include your Antigravity version (check with `node cli/manage-theme-plus.cjs doctor`), OS, brief steps to reproduce, and a screenshot if it is a UI issue.
 
 ### Contributing (Pull Requests Welcome)
-Contributions are warmly welcomed! Please review our [**Code of Conduct**](CODE_OF_CONDUCT.md) before participating. Whether you want to fix a bug, add a preset, or build a new feature:
+Contributions are warmly welcomed! Please review our [**Code of Conduct**](CODE_OF_CONDUCT.md) and [**Contributing Guide**](CONTRIBUTING.md) before participating. Whether you want to fix a bug, add a preset, or build a new feature:
 1. **Fork** this repository and create a branch from `main` (e.g., `feat/your-feature` or `fix/issue-name`).
 2. Verify your changes pass all checks cleanly:
    ```powershell
-   node cli/manage-theme-plus.cjs verify
    node tests/verify.test.cjs
+   node tests/host-perf.test.cjs
+   node cli/manage-theme-plus.cjs verify
    ```
-3. Open a **Pull Request** describing what you changed and your verification results *(all contributions remain subject to GNU AGPLv3)*.
+3. Open a **Pull Request** using the repository template describing what you changed and your verification results *(all contributions remain subject to GNU AGPLv3)*.
 
 ---
 
