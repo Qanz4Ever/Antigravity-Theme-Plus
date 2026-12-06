@@ -15,6 +15,7 @@ const os = require('os');
 const { execFileSync } = require('child_process');
 
 const PROJECT_ROOT = path.resolve(__dirname, '..');
+const { HOST_PATCH_TARGETS, applyHostPerfPatches } = require('../src/host-perf-patches.cjs');
 const MARKER = '// BEGIN ANTIGRAVITY THEME PLUS';
 const LEGACY_MARKERS = ['// BEGIN CUSTOM WALLPAPERS', '// BEGIN LOCAL ASCII WALLPAPERS'];
 const FUSE_SENTINEL = Buffer.from('dL7pKGdnNz796PbbjQWNKmHXBZaB9tsX');
@@ -271,6 +272,7 @@ function inspectArchive(original, preloadScript, mainScript, targetDir = appDirO
 
   const preload = packedText(original, 'dist/preload.js');
   const main = packedText(original, 'dist/main.js');
+  const hostPerf = [];
 
   if (pkg.productName !== 'Antigravity') errors.push('package.json does not describe Antigravity');
   if (pkg.main !== 'dist/main.js') errors.push('the app entry point is no longer dist/main.js');
@@ -286,7 +288,24 @@ function inspectArchive(original, preloadScript, mainScript, targetDir = appDirO
     errors.push('archive already contains Antigravity Theme+ without a clean backup; reinstall Antigravity to get a clean copy');
   }
 
-  if (preload !== null && !compiles(preload + '\n\n' + MARKER + '\n;\n' + preloadScript, 'dist/preload.js')) {
+  let effectivePreload = preload;
+  for (const target of HOST_PATCH_TARGETS) {
+    const rawTarget = target === 'dist/preload.js' ? preload : packedText(original, target);
+    if (rawTarget === null) {
+      hostPerf.push({ id: target, entry: target, status: 'skipped', reason: 'entry missing in archive' });
+      continue;
+    }
+    const res = applyHostPerfPatches(target, rawTarget);
+    for (const r of res.results) {
+      hostPerf.push(r);
+      if (r.status === 'skipped' && r.reason && r.reason !== 'already patched') {
+        warnings.push(`host perf patch "${r.id}" skipped (${r.reason})`);
+      }
+    }
+    if (target === 'dist/preload.js') effectivePreload = res.content;
+  }
+
+  if (effectivePreload !== null && !compiles(effectivePreload + '\n\n' + MARKER + '\n;\n' + preloadScript, 'dist/preload.js')) {
     errors.push('the patched dist/preload.js failed JavaScript syntax verification');
   }
   if (main !== null && !compiles(main + '\n\n' + MARKER + '\n;\n' + mainScript, 'dist/main.js')) {
@@ -310,7 +329,7 @@ function inspectArchive(original, preloadScript, mainScript, targetDir = appDirO
     }
   }
 
-  return { version: pkg.version || 'unknown', errors, warnings };
+  return { version: pkg.version || 'unknown', errors, warnings, hostPerf };
 }
 
 function repackArchive(original, preloadScript, mainScript) {
@@ -332,9 +351,20 @@ function repackArchive(original, preloadScript, mainScript) {
         throw Error('Unexpected ASAR format');
       }
       let content = original.subarray(dataStart + off, dataStart + off + sz);
+      let modified = false;
+      if (HOST_PATCH_TARGETS.has(p)) {
+        const res = applyHostPerfPatches(p, content.toString('utf8'));
+        if (res.changed) {
+          content = Buffer.from(res.content, 'utf8');
+          modified = true;
+        }
+      }
       if (p === 'dist/preload.js' || p === 'dist/main.js') {
         const injection = p === 'dist/preload.js' ? preloadScript : mainScript;
         content = Buffer.concat([content, Buffer.from('\n\n' + MARKER + '\n;\n'), Buffer.from(injection)]);
+        modified = true;
+      }
+      if (modified) {
         const blockSize = item.integrity?.blockSize || 4194304;
         const blocks = [];
         for (let i = 0; i < content.length; i += blockSize) {
@@ -689,6 +719,11 @@ function main() {
   const { preloadScript, mainScript } = loadPatchScripts(PROJECT_ROOT);
   const report = inspectArchive(original, preloadScript, mainScript, appDir);
   const label = 'Antigravity ' + report.version;
+  const hostApplied = (report.hostPerf || []).filter((x) => x.status === 'applied').length;
+  const hostTotal = (report.hostPerf || []).length;
+  const hostSummary = hostTotal
+    ? `${hostApplied}/${hostTotal} applied (${(report.hostPerf || []).map((x) => `${x.id}:${x.status}`).join(', ')})`
+    : 'none';
   for (const w of report.warnings) console.warn('Note: ' + w + '.');
 
   if (action === 'doctor') {
@@ -730,6 +765,7 @@ function main() {
     console.log('Theme+ Data Dir  : ' + userDataDir);
     console.log('Preferences      : ' + (fs.existsSync(prefsFile) ? 'Present' : 'Default (not saved yet)'));
     console.log('Media Library    : ' + mediaCount + ' file(s), ' + formatBytes(mediaBytes));
+    console.log('Host Perf Fix    : ' + hostSummary);
     console.log('Dry-Run Rebuild  : ' + (verifyOk ? 'PASS (all SHA-256 hashes valid)' : 'FAIL (' + (verifyErr || report.errors.join('; ')) + ')'));
     if (report.errors.length || !verifyOk) process.exitCode = 1;
     return;
@@ -749,6 +785,7 @@ function main() {
 
   if (action === 'verify') {
     console.log(label + ': dry-run Theme+ archive rebuild verified, all SHA-256 integrity hashes valid. No files changed.');
+    console.log('Host Perf Fix    : ' + hostSummary);
     return;
   }
 
@@ -788,6 +825,7 @@ function main() {
     }
 
     if (movedOld) console.log('Archived previous backup at ' + movedOld);
+    console.log('Host Perf Fix    : ' + hostSummary);
     console.log('Installed Antigravity Theme+ for ' + label + '. Backup saved at ' + backup);
     console.log('Open Antigravity and press Ctrl+Alt+W (or click Theme+ / Usage in the top bar).');
   } catch (e) {

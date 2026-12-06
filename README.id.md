@@ -39,11 +39,13 @@
 ### 1. Theme+ & Glassmorphism Engine
 - **7 Preset Tema Siap Pakai** + **Custom Accent Color** (color picker dengan opsi reset *Auto*).
 - **Glassmorphism Frost:** Efek blur & transparansi kaca terpisah untuk panel utama dan **Chat Bar (Composer)** (`Apply Glassmorphism on Chat Bar`, slider *Opacity*, dan slider *Blur*).
+- **Evergreen Frost & Snow Dust (2 Mode):** Pilih antara **Original (Antigravity)** (kristal es di sudut chat bar yang otomatis tetap tersedia meskipun event musiman berakhir) dan **Custom (Theme+)** (kilau frosted lembut + butiran salju jatuh di dalam Chat Bar), dapat diaktifkan/nonaktifkan kapan saja.
 - **Typing Animation:** Animasi ketik ulang non-destruktif pada conversation yang dipilih di sidebar (dapat diaktifkan/nonaktifkan).
 - **Synchronized UI:** Panel pengaturan Theme+ dan popup Usage secara otomatis menyelaraskan warna, radius, kontras border, dan efek glass sesuai preset aktif.
 
 ### 2. Full-Window Custom Wallpaper (Image & Video)
-- **Format yang Didukung:** `PNG`, `JPG`, `JPEG`, `WebP`, `GIF`, `SVG`, `AVIF`, serta **Video Loop** (`MP4`, `WebM`).
+- **Format yang Didukung:** `PNG`, `JPG`, `JPEG`, `WebP`, `GIF`, `SVG`, `AVIF`, serta **Video Loop** (`MP4`, `WebM` — *Experimental*).
+  > **Catatan Wallpaper Video (Experimental):** Fitur wallpaper video masih bersifat **experimental** dan dapat membuat penggunaan CPU lebih tinggi dari biasanya dibandingkan gambar statis (terutama saat konversi H.264 pertama kali atau pada GPU lama yang belum mendukung decoding hardware AV1/VP9).
 - **2 Mode Area Cakupan:**
   - `Full Window (All Areas)` *(Default)* — Wallpaper tampil menyeluruh di belakang Title Bar, Sidebar, Chat Canvas, hingga Editor/Terminal Pane.
   - `Chat Canvas Only` — Wallpaper hanya diterapkan pada area chat utama.
@@ -56,11 +58,19 @@
 - **Kontrol Border:** Opsi toggle *Inset Panel Borders*, tingkat kontras (*Subtle*, *Balanced*, *Crisp*), *Panel Gap* (`0–10px`), dan *Corner Radius* (`0–14px`).
 - **Pembersihan UI Bawaan:** Menghilangkan artefak kotak hitam di belakang tombol *Pin/Delete* conversation, fade gradient berlebih, serta double-border pada code block dan chat composer.
 
-### 4. Realtime Usage Widget
-- **Chip Usage di Title Bar:** Muncul di pojok kanan atas sebelah tombol **Theme+**.
+### 4. Realtime Usage & Chat Statistics
+- **Chip Usage di Title Bar (Weekly | 5h):** Menampilkan persentase 2 bagian (`W | 5h`) di pojok kanan atas sebelah tombol **Theme+** dengan indikator warna sesuai kondisi kuota (Biru `75–100%` → Hijau `50–74%` → Kuning `21–49%` → Merah `0–20%`).
+- **Tombol Chat Statistics (di samping `⋮`):** Membuka panel analitik untuk percakapan aktif yang menampilkan token Input/Output/Cached/Thinking, jumlah Request & Turn, **grafik tren naik-turun per Turn / per Request (+ delta %)**, penggunaan Context Window request terakhir, serta akumulasi kuota `5h` & `Weekly` yang terpakai selama chat tersebut.
 - **Hover Peek Instan:** Arahkan kursor ke chip Usage (~170ms) untuk mengintip detail kuota tanpa harus klik, atau klik untuk membuka/pin popup.
 - **Filter Tampilan Chip:** Pilih untuk menampilkan `Both (Gemini & Claude)`, `Gemini Only`, atau `Claude / GPT Only` di tab **Usage**.
 - **Auto-Refresh:** Interval `10s (Realtime)`, `15s`, `30s`, `60s`, atau `Manual Only`, ditambah refresh otomatis saat popup dibuka maupun setelah agent selesai berjalan.
+
+### 5. Pembaruan di v1.2
+- **Penyelarasan Penuh Antigravity 2.38.0:** Kompatibel dengan split chat `[data-tiling-pane]` (Panel Boundaries, glass card, dan statistik independen di tiap layar split), posisi tombol kontrol jendela (`Minimize`, `Maximize/Restore`, `Close`) di upperbar, highlight conversation terpilih (`[data-selected="true"]`), pill shortcut saat menahan `Ctrl`, deteksi judul breadcrumb, serta popup `/` (skills) & `@` yang tidak lagi terpotong di atas chat bar.
+- **Evergreen Frost & Snow Dust (2 Mode):** Toggle aktif/nonaktif kapan saja + pilihan mode **Original (Antigravity)** (otomatis tetap tersedia walaupun event musiman selesai) dan **Custom (Theme+)**.
+- **Chip Usage 2 Bagian (`Weekly | 5h`) + Indikator Warna Dinamis:** Tampilan 2 persentase kuota dengan ikon Lucide jendela, sinkronisasi `forceRefresh`, serta indikator warna sesuai sisa kuota (Biru → Hijau → Kuning → Merah).
+- **Chat Statistics Per-Chat:** Tombol analitik di samping `⋮` untuk memantau token Input/Output/Cached/Thinking, Request & Turn, grafik tren naik-turun per Turn/Request (+ delta %), serta Limit & Context Used khusus per percakapan.
+- **Optimasi Performa & Wallpaper Video (Experimental):** Pemisahan `MutationObserver` dari full CSS rewrite, SQLite worker thread + cache mtime/size, patch performa host Electron (`src/host-perf-patches.cjs`), auto-pause video saat jendela tidak fokus/minimize, serta konversi adaptif otomatis video berat ke H.264 60 FPS sesuai dukungan hardware *(Experimental — penggunaan CPU bisa lebih tinggi dibanding wallpaper gambar)*.
 
 ---
 
@@ -153,6 +163,7 @@ Di dalam aplikasi Antigravity, gunakan pintasan keyboard atau ketik langsung di 
 | :--- | :--- | :--- | :--- |
 | Buka / Tutup Panel **Theme+** | `Ctrl+Alt+W` *(macOS: `⌥⌘W`)* | `/theme+`, `/themeplus`, `/wallpaper`, `/bg` | Tombol **Theme+** di kanan atas |
 | Buka / Tutup Popup **Usage** | `Ctrl+Alt+U` *(macOS: `⌥⌘U`)* | `/usage` | Chip **Usage** di kanan atas |
+| Buka / Tutup **Chat Statistics** | `Ctrl+Alt+S` *(macOS: `⌥⌘S`)* | `/stats` | Ikon grafik di samping `⋮` |
 | Kontrol Cepat Wallpaper | — | `/bg on`, `/bg off`, `/bg random` | Tab **Wallpaper** |
 | Tutup Panel / Popup Aktif | `Esc` | — | Tombol **Close** / klik luar |
 
@@ -173,9 +184,11 @@ Antigravity-Theme-Plus/
 │   ├── install.ps1           # Web installer / restorer PowerShell via URL
 │   └── install.sh            # Web installer Linux / macOS via URL
 ├── src/
-│   ├── main.js               # Main-process IPC, media store, & window chrome sync
-│   └── renderer.js           # Theme+, wallpaper stage, layout engine, & Usage widget UI
+│   ├── host-perf-patches.cjs # Patch performa opsional untuk ASAR Electron Antigravity
+│   ├── main.js               # Main-process IPC, media store, SQLite worker, & chrome sync
+│   └── renderer.js           # Theme+, wallpaper stage, layout engine, Stats & Usage UI
 ├── tests/
+│   ├── host-perf.test.cjs    # Uji patch performa ASAR host
 │   └── verify.test.cjs       # Uji sintaks JS & dry-run ASAR integrity repack
 ├── package.json              # Metadata paket & npm scripts
 ├── LICENSE                   # Teks resmi GNU Affero General Public License v3.0

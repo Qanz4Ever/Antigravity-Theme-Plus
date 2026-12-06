@@ -39,11 +39,13 @@
 ### 1. Theme+ & Glassmorphism Engine
 - **7 Built-in Theme Presets** + **Custom Accent Color** picker with one-click *Auto* reset.
 - **Glassmorphism Frost:** Independent glass blur and translucency controls for workspace panes and the **Chat Bar (Composer)** (`Apply Glassmorphism on Chat Bar`, *Opacity*, and *Blur* sliders).
+- **Evergreen Frost & Snow Dust (2 Modes):** Choose between **Original (Antigravity)** (crystalline corner frost with an evergreen fallback even after seasonal events end) and **Custom (Theme+)** (soft frosted sheen + drifting snow particles inside the Chat Bar), toggleable on/off anytime.
 - **Typing Animation:** Non-destructive typewriter reveal when switching the active conversation in the sidebar (toggleable on/off).
 - **Synchronized UI:** Both the Theme+ settings drawer and Usage popover automatically adapt their colors, corner radius, border contrast, and frost blur to your active settings.
 
 ### 2. Full-Window Custom Wallpaper (Images & Looping Videos)
-- **Supported Formats:** `PNG`, `JPG`, `JPEG`, `WebP`, `GIF`, `SVG`, `AVIF`, plus **Looping Video** (`MP4`, `WebM`).
+- **Supported Formats:** `PNG`, `JPG`, `JPEG`, `WebP`, `GIF`, `SVG`, `AVIF`, plus **Looping Video** (`MP4`, `WebM` — *Experimental*).
+  > **Note on Video Wallpapers (Experimental):** Video wallpapers are still **experimental** and may cause higher CPU usage than static images depending on your GPU/codec support (especially during initial hardware-adaptive H.264 optimization or on older GPUs without AV1/VP9 hardware decoding).
 - **2 Coverage Modes:**
   - `Full Window (All Areas)` *(Default)* — Covers the entire app behind the Title Bar, Sidebar, Chat Canvas, and Editor/Terminal Pane.
   - `Chat Canvas Only` — Applies the wallpaper solely inside the main chat canvas.
@@ -56,11 +58,19 @@
 - **Boundary Controls:** Toggleable *Inset Panel Borders*, border contrast (*Subtle*, *Balanced*, *Crisp*), *Panel Gap* (`0–10px`), and *Corner Radius* (`0–14px`).
 - **Native Artifact Cleanup:** Removes black hover boxes behind conversation *Pin/Delete* actions, stray scroll bleed fades, and duplicate outer wrappers around code blocks and the composer.
 
-### 4. Realtime Usage Widget
-- **Title Bar Usage Chip:** Displays live quota status in the top-right bar next to the **Theme+** button.
+### 4. Realtime Usage & Chat Statistics
+- **Title Bar Usage Chip (Weekly | 5h):** Displays two-part quota percentages (`W | 5h`) in the top-right bar next to **Theme+** with condition-based color indicators (Blue `75–100%` → Green `50–74%` → Yellow `21–49%` → Red `0–20%`).
+- **Chat Statistics Button (beside `⋮`):** Opens an inline analytics dashboard for the active conversation showing Input/Output/Cached/Thinking tokens, Requests & Turns count, interactive **per-turn / per-request trend chart (ups & downs + delta %)**, last-request Context Window usage, and tracked `5h` / `Weekly` quota consumed during that chat.
 - **Instant Hover Peek:** Hover over the Usage chip (~170ms) to preview detailed quota buckets without clicking, or click to pin/unpin the popover.
 - **Chip Display Filter:** Choose between `Both (Gemini & Claude)`, `Gemini Only`, or `Claude / GPT Only` in the **Usage** tab.
 - **Auto-Refresh:** Configurable intervals (`10s (Realtime)`, `15s`, `30s`, `60s`, or `Manual Only`), plus automatic refresh when opening the popover or after an agent finishes running.
+
+### 5. What's New in v1.2
+- **Antigravity 2.38.0 Full Alignment:** Compatible with `[data-tiling-pane]` multi-pane split chats (boundaries, glass surfaces, and independent stats per split pane), portaled custom window controls (`Minimize`, `Maximize/Restore`, `Close`) alignment, `[data-selected="true"]` sidebar active styling, `Ctrl`-hold shortcut keycap pills, breadcrumb title detection, and unclipped `/` & `@` popups above `.surface-composer`.
+- **Evergreen Frost & Snow Dust (2 Modes):** Added on/off toggle plus **Original (Antigravity)** (stays available even after seasonal events expire) and **Custom (Theme+)** modes.
+- **2-Part Usage Chip (`Weekly | 5h`) + Condition Colors:** Two-part percentage display with Lucide window icons, live `forceRefresh` syncing, and dynamic color health indicators (Blue → Green → Yellow → Red).
+- **Per-Chat Statistics Dashboard:** Added a Chat Statistics button next to `⋮` tracking Input/Output/Cached/Thinking tokens, Requests & Turns, interactive trend charts, and per-chat Context Window + quota consumption.
+- **Major Performance & Video Upgrades:** Decoupled `MutationObserver` & memoized CSS/media updates, moved SQLite + protobuf parsing to a cached worker thread, added host Electron performance patches (`src/host-perf-patches.cjs`), auto-paused videos on `BaseWindow` blur/minimize, and added **experimental** hardware-adaptive H.264 conversion/caching for heavy/high-res videos.
 
 ---
 
@@ -153,6 +163,7 @@ Inside Antigravity, use keyboard shortcuts or type slash commands directly in th
 | :--- | :--- | :--- | :--- |
 | Toggle **Theme+** Drawer | `Ctrl+Alt+W` *(macOS: `⌥⌘W`)* | `/theme+`, `/themeplus`, `/wallpaper`, `/bg` | **Theme+** pill (top-right) |
 | Toggle **Usage** Popover | `Ctrl+Alt+U` *(macOS: `⌥⌘U`)* | `/usage` | **Usage** chip (top-right) |
+| Toggle **Chat Statistics** | `Ctrl+Alt+S` *(macOS: `⌥⌘S`)* | `/stats` | Stats icon beside `⋮` |
 | Quick Wallpaper Controls | — | `/bg on`, `/bg off`, `/bg random` | **Wallpaper** tab |
 | Close Active Drawer / Popover | `Esc` | — | **Close** button / click outside |
 
@@ -173,9 +184,11 @@ Antigravity-Theme-Plus/
 │   ├── install.ps1           # PowerShell URL web installer / restorer
 │   └── install.sh            # Linux / macOS URL web installer
 ├── src/
-│   ├── main.js               # Electron main IPC, media store, & window chrome sync
-│   └── renderer.js           # Theme+, wallpaper stage, layout engine, & Usage widget UI
+│   ├── host-perf-patches.cjs # Optional upstream Antigravity Electron ASAR perf patches
+│   ├── main.js               # Electron main IPC, media store, SQLite worker, & chrome sync
+│   └── renderer.js           # Theme+, wallpaper stage, layout engine, Stats & Usage UI
 ├── tests/
+│   ├── host-perf.test.cjs    # Host ASAR performance patch verification tests
 │   └── verify.test.cjs       # JS syntax & dry-run ASAR integrity repack tests
 ├── package.json              # Package metadata & npm scripts
 ├── LICENSE                   # Official GNU Affero General Public License v3.0 text
