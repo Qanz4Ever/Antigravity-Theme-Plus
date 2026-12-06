@@ -60,7 +60,7 @@ jobs:
         run: |
           PKG_NAME="Antigravity-Theme-Plus-${{ steps.meta.outputs.tag }}"
           mkdir -p "dist/$PKG_NAME"
-          cp -R cli src tests scripts README.md README.id.md CODE_OF_CONDUCT.md CODE_OF_CONDUCT.id.md CONTRIBUTING.md CONTRIBUTING.id.md LICENSE package.json install.bat restore.bat ThemePlus-Manager.bat .gitignore .gitattributes "dist/$PKG_NAME/"
+          cp -R cli src tests scripts README.md README.id.md CODE_OF_CONDUCT.md CODE_OF_CONDUCT.id.md CONTRIBUTING.md CONTRIBUTING.id.md SECURITY.md SECURITY.id.md LICENSE package.json install.bat restore.bat ThemePlus-Manager.bat .gitignore .gitattributes "dist/$PKG_NAME/"
           (cd dist && zip -r "../$PKG_NAME.zip" "$PKG_NAME")
           echo "RELEASE_ZIP=$PKG_NAME.zip" >> "$GITHUB_ENV"
 

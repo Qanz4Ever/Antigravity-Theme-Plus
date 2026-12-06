@@ -196,6 +196,8 @@ Antigravity-Theme-Plus/
 ├── CODE_OF_CONDUCT.id.md     # Community Code of Conduct (Bahasa Indonesia)
 ├── CONTRIBUTING.md           # Contributing Guide (English)
 ├── CONTRIBUTING.id.md        # Contributing Guide (Bahasa Indonesia)
+├── SECURITY.md               # Security Policy & Vulnerability Reporting (English)
+├── SECURITY.id.md            # Security Policy & Vulnerability Reporting (Bahasa Indonesia)
 ├── .gitignore
 └── .gitattributes
 ```
@@ -212,7 +214,7 @@ Antigravity-Theme-Plus/
   4. Writes to a temporary file and performs an *atomic swap* with automatic rollback on failure.
 - **Automatic Backups:** Original `app.asar` bytes are preserved in `app.asar.theme-plus.backup` alongside a SHA-256 receipt in `app.asar.theme-plus.json`.
 - **Isolated User Data:** Wallpapers and `preferences.json` are stored under Antigravity's `userData/theme-plus/` directory (`%APPDATA%\Antigravity\theme-plus\`), surviving app updates and mod reinstalls.
-- **Validated Local IPC:** All handlers in [`src/main.js`](src/main.js) enforce local main-frame origin checks, MIME extension whitelists, `150 MB` file size limits, and path-traversal-safe filenames.
+- **Validated Local IPC:** All handlers in [`src/main.js`](src/main.js) enforce local main-frame origin checks, MIME extension whitelists, `150 MB` file size limits, and path-traversal-safe filenames. For vulnerability reporting, see [**Security Policy**](SECURITY.md).
 
 ### Platform Support
 - **Windows:** Full support (auto-detection, smart `.bat` runners, and Windows Title Bar Overlay chrome sync).

@@ -196,6 +196,8 @@ Antigravity-Theme-Plus/
 ├── CODE_OF_CONDUCT.id.md     # Kode Etik Komunitas (Bahasa Indonesia)
 ├── CONTRIBUTING.md           # Panduan Kontribusi (English)
 ├── CONTRIBUTING.id.md        # Panduan Kontribusi (Bahasa Indonesia)
+├── SECURITY.md               # Kebijakan Keamanan (English)
+├── SECURITY.id.md            # Kebijakan Keamanan (Bahasa Indonesia)
 ├── .gitignore
 └── .gitattributes
 ```
@@ -212,7 +214,7 @@ Antigravity-Theme-Plus/
   4. Menggunakan penulisan file sementara dan *atomic rename* dengan *auto-rollback* jika terjadi kegagalan I/O.
 - **Backup Otomatis:** File asli selalu diamankan di `app.asar.theme-plus.backup` beserta checksum receipt di `app.asar.theme-plus.json`.
 - **Penyimpanan Data Terisolasi:** Wallpaper dan `preferences.json` disimpan di folder user data Antigravity (`%APPDATA%\Antigravity\theme-plus\`), sehingga tidak hilang ketika Antigravity melakukan update atau saat Anda melakukan install/restore ulang mod.
-- **Validasi IPC Ketat:** Handler IPC di [`src/main.js`](src/main.js) memvalidasi origin frame lokal, ukuran file maksimal (`150 MB`), ekstensi MIME, dan sanitasi nama file terhadap path traversal.
+- **Validasi IPC Ketat:** Handler IPC di [`src/main.js`](src/main.js) memvalidasi origin frame lokal, ukuran file maksimal (`150 MB`), ekstensi MIME, dan sanitasi nama file terhadap path traversal. Untuk pelaporan kerentanan, lihat [**Kebijakan Keamanan**](SECURITY.id.md).
 
 ### Dukungan Platform
 - **Windows:** Didukung penuh (termasuk auto-detect lokasi instalasi, smart `.bat` runners, dan sinkronisasi Windows Title Bar Overlay).
