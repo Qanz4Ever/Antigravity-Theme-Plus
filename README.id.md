@@ -192,6 +192,8 @@ Antigravity-Theme-Plus/
 │   └── verify.test.cjs       # Uji sintaks JS & dry-run ASAR integrity repack
 ├── package.json              # Metadata paket & npm scripts
 ├── LICENSE                   # Teks resmi GNU Affero General Public License v3.0
+├── CODE_OF_CONDUCT.md        # Kode Etik Komunitas (English)
+├── CODE_OF_CONDUCT.id.md     # Kode Etik Komunitas (Bahasa Indonesia)
 ├── .gitignore
 └── .gitattributes
 ```
@@ -249,7 +251,7 @@ Agar lebih mudah diproses dan dilacak, gunakan awalan **tag** pada judul Issue a
 > **Tips Laporan `[BUG]`:** Sertakan versi Antigravity (bisa dicek lewat `node cli/manage-theme-plus.cjs doctor`), sistem operasi, langkah reproduksi singkat, dan screenshot bila terkait tampilan.
 
 ### Kontribusi (Pull Request Dipersilakan)
-Kontribusi sangat terbuka dan disambut baik! Jika ingin ikut memperbaiki bug, menambah preset, atau mengembangkan fitur baru:
+Kontribusi sangat terbuka dan disambut baik! Sebelum berpartisipasi, harap membaca [**Kode Etik Kontributor (Code of Conduct)**](CODE_OF_CONDUCT.id.md). Jika ingin ikut memperbaiki bug, menambah preset, atau mengembangkan fitur baru:
 1. **Fork** repositori ini dan buat branch baru dari `main` (misalnya `feat/nama-fitur` atau `fix/nama-bug`).
 2. Pastikan perubahan berjalan bersih dengan menjalankan:
    ```powershell
